@@ -1,4 +1,5 @@
-import { Globe } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowLeft, Globe } from 'lucide-react';
 import type { SupportedLanguage, WeddingConfig } from '../../types/wedding';
 import { INVITATION_UI_COPY } from '../../lib/i18n';
 import type { TemplatePalette } from './types';
@@ -31,14 +32,25 @@ export function InvitationTopBar({
       }}
     >
       <div className="max-w-5xl mx-auto px-5 sm:px-8 h-14 flex items-center justify-between gap-4">
-        <button
-          type="button"
-          onClick={onBackToCover}
-          className="font-serif text-lg sm:text-xl font-medium whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 rounded-sm"
-          style={{ color: palette.ink }}
-        >
-          {first} &amp; {second}
-        </button>
+        <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+          <Link
+            to="/"
+            className="inline-flex items-center gap-1.5 text-xs font-medium whitespace-nowrap shrink-0 hover:opacity-75 transition-opacity py-1.5 focus-visible:outline-none focus-visible:ring-2 rounded-sm"
+            style={{ color: palette.accent }}
+          >
+            <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>{ui.backToHome}</span>
+          </Link>
+          <span className="h-4 w-px shrink-0" style={{ backgroundColor: palette.border }} aria-hidden="true" />
+          <button
+            type="button"
+            onClick={onBackToCover}
+            className="font-serif text-lg sm:text-xl font-medium whitespace-nowrap truncate focus-visible:outline-none focus-visible:ring-2 rounded-sm"
+            style={{ color: palette.ink }}
+          >
+            {first} &amp; {second}
+          </button>
+        </div>
 
         <nav className="hidden md:flex items-center gap-6 text-xs tracking-wide" aria-label="Invitation sections">
           {wedding.features.showEvents && (

@@ -136,19 +136,13 @@ export function LandingPage() {
         {/* Live Template Showcase */}
         <section id="templates" className="py-20 sm:py-24 bg-[#F5F1E9] border-b border-[#E5DFD3]">
           <div className="max-w-6xl mx-auto px-5 sm:px-8">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-              <div className="max-w-xl">
-                <p className="text-xs tracking-[0.2em] uppercase text-[#9A783F]">
-                  Live Examples
-                </p>
-                <h2 className="font-serif mt-3 text-3xl sm:text-4xl font-medium text-[#231F1A]">
-                  Three distinct templates, one shared schema.
-                </h2>
-              </div>
-              <p className="text-sm text-[#62594E] max-w-sm">
-                Each live sample runs independently from its own configuration file under{' '}
-                <span className="font-mono text-xs text-[#231F1A]">src/data/weddings/</span>.
+            <div className="max-w-xl">
+              <p className="text-xs tracking-[0.2em] uppercase text-[#9A783F]">
+                Live Examples
               </p>
+              <h2 className="font-serif mt-3 text-3xl sm:text-4xl font-medium text-[#231F1A]">
+                Three distinct templates, one shared schema.
+              </h2>
             </div>
 
             <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-7">
@@ -177,10 +171,6 @@ export function LandingPage() {
                       <div className="p-6">
                         <div className="text-xs text-[#7D7264]">
                           <span className="font-medium text-[#9A783F]">{meta.label}</span>
-                          <span className="mx-2" aria-hidden="true">
-                            &middot;
-                          </span>
-                          <span>/w/{wedding.slug}</span>
                         </div>
                         <h3 className="font-serif mt-2.5 text-2xl font-medium text-[#231F1A]">
                           {wedding.couple.partnerOne.shortName.en} &amp;{' '}
