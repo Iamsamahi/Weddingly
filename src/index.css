@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", "Noto Serif Bengali", Georgia, serif;
+  --font-sans: "DM Sans", "Hind Siliguri", system-ui, -apple-system, sans-serif;
+  --font-bn-serif: "Noto Serif Bengali", "Cormorant Garamond", Georgia, serif;
+  --font-bn-sans: "Hind Siliguri", "DM Sans", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #faf8f4;
+    color: #201c18;
+    margin: 0;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+}
+
+.lang-bn {
+  font-family: var(--font-bn-sans);
+}
+
+.lang-bn .font-serif,
+.lang-bn.font-serif {
+  font-family: var(--font-bn-serif);
+}
+
+@keyframes invitationFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes coverCurtainLift {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-28px);
+  }
+}
+
+@keyframes gentleFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-invitation-in {
+  animation: invitationFadeIn 650ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-gentle-fade {
+  animation: gentleFade 300ms ease-out both;
+}
+
+.animate-cover-exit {
+  animation: coverCurtainLift 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-invitation-in,
+  .animate-gentle-fade,
+  .animate-cover-exit {
+    animation: none !important;
+    transition: none !important;
+  }
+}

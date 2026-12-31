@@ -1,0 +1,123 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net: deny everything by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 2 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidSlug(slug) {
+      return slug is string && slug.size() >= 2 && slug.size() <= 80 && slug.matches('^[a-z0-9\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function isValidRsvp(data, weddingSlug, rsvpId) {
+      return data.keys().hasAll([
+        'weddingSlug',
+        'guestName',
+        'attendance',
+        'guestCount',
+        'language',
+        'submissionFingerprint',
+        'createdAt'
+      ])
+      && data.keys().hasOnly([
+        'weddingSlug',
+        'guestName',
+        'attendance',
+        'guestCount',
+        'phone',
+        'message',
+        'language',
+        'submissionFingerprint',
+        'createdAt'
+      ])
+      && data.weddingSlug is string
+      && data.weddingSlug == weddingSlug
+      && isValidSlug(data.weddingSlug)
+      && data.guestName is string
+      && data.guestName.size() >= 2
+      && data.guestName.size() <= 100
+      && data.attendance is string
+      && (data.attendance == 'attending' || data.attendance == 'declining')
+      && data.guestCount is int
+      && (
+        (data.attendance == 'attending' && data.guestCount >= 1 && data.guestCount <= 10)
+        || (data.attendance == 'declining' && data.guestCount == 0)
+      )
+      && (!('phone' in data) || (data.phone is string && data.phone.size() <= 24))
+      && (!('message' in data) || (data.message is string && data.message.size() <= 600))
+      && data.language is string
+      && (data.language == 'en' || data.language == 'bn')
+      && data.submissionFingerprint is string
+      && data.submissionFingerprint.size() >= 6
+      && data.submissionFingerprint.size() <= 64
+      && data.submissionFingerprint.matches('^[a-zA-Z0-9_\\-]+$')
+      && data.submissionFingerprint == rsvpId
+      && data.createdAt is timestamp
+      && data.createdAt == request.time;
+    }
+
+    function isValidInquiry(data) {
+      return data.keys().hasAll([
+        'name',
+        'email',
+        'templateInterest',
+        'message',
+        'createdAt'
+      ])
+      && data.keys().hasOnly([
+        'name',
+        'email',
+        'weddingDate',
+        'templateInterest',
+        'message',
+        'createdAt'
+      ])
+      && data.name is string
+      && data.name.size() >= 2
+      && data.name.size() <= 100
+      && data.email is string
+      && data.email.size() >= 5
+      && data.email.size() <= 150
+      && data.email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$')
+      && (!('weddingDate' in data) || (data.weddingDate is string && data.weddingDate.size() <= 40))
+      && data.templateInterest is string
+      && (
+        data.templateInterest == 'classic'
+        || data.templateInterest == 'modern'
+        || data.templateInterest == 'traditional'
+        || data.templateInterest == 'undecided'
+      )
+      && data.message is string
+      && data.message.size() >= 10
+      && data.message.size() <= 1500
+      && data.createdAt is timestamp
+      && data.createdAt == request.time;
+    }
+
+    // Public write-only RSVP submissions strictly isolated by wedding slug.
+    // Guest records cannot be read, listed, modified, or deleted publicly.
+    match /weddings/{weddingSlug}/rsvps/{rsvpId} {
+      allow get, list, update, delete: if false;
+      allow create: if isValidSlug(weddingSlug)
+        && isValidId(rsvpId)
+        && isValidRsvp(incoming(), weddingSlug, rsvpId);
+    }
+
+    // Public write-only service inquiries from the Weddingly contact page.
+    match /inquiries/{inquiryId} {
+      allow get, list, update, delete: if false;
+      allow create: if isValidId(inquiryId)
+        && isValidInquiry(incoming());
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Weddingly",
+  "description": "Reusable digital wedding invitation platform supporting custom slugs, Classic/Modern/Traditional templates, Bengali & English bilingual copy, and isolated per-wedding RSVP persistence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

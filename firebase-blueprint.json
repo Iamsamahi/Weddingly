@@ -1,0 +1,124 @@
+{
+  "entities": {
+    "RsvpSubmission": {
+      "title": "RSVP Submission",
+      "description": "A guest RSVP response isolated under a specific wedding slug.",
+      "type": "object",
+      "properties": {
+        "weddingSlug": {
+          "type": "string",
+          "description": "Unique URL slug of the wedding this RSVP belongs to.",
+          "minLength": 2,
+          "maxLength": 80,
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "guestName": {
+          "type": "string",
+          "description": "Full name of the responding guest.",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "attendance": {
+          "type": "string",
+          "description": "Whether the guest is attending or declining.",
+          "enum": ["attending", "declining"]
+        },
+        "guestCount": {
+          "type": "integer",
+          "description": "Number of guests attending (0 when declining, 1 to 10 when attending)."
+        },
+        "phone": {
+          "type": "string",
+          "description": "Optional guest contact phone number.",
+          "minLength": 0,
+          "maxLength": 24
+        },
+        "message": {
+          "type": "string",
+          "description": "Optional blessing or note for the couple.",
+          "minLength": 0,
+          "maxLength": 600
+        },
+        "language": {
+          "type": "string",
+          "description": "Language active when submitting the RSVP.",
+          "enum": ["en", "bn"]
+        },
+        "submissionFingerprint": {
+          "type": "string",
+          "description": "Normalized deterministic identifier helping prevent duplicate entries.",
+          "minLength": 6,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the RSVP was created."
+        }
+      },
+      "required": [
+        "weddingSlug",
+        "guestName",
+        "attendance",
+        "guestCount",
+        "language",
+        "submissionFingerprint",
+        "createdAt"
+      ]
+    },
+    "ContactInquiry": {
+      "title": "Contact Inquiry",
+      "description": "Inquiry submitted through the Weddingly contact page.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Sender full name.",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Sender email address.",
+          "minLength": 5,
+          "maxLength": 150
+        },
+        "weddingDate": {
+          "type": "string",
+          "description": "Optional target wedding date text.",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "templateInterest": {
+          "type": "string",
+          "description": "Preferred invitation template.",
+          "enum": ["classic", "modern", "traditional", "undecided"]
+        },
+        "message": {
+          "type": "string",
+          "description": "Details about the couple's wedding invitation request.",
+          "minLength": 10,
+          "maxLength": 1500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the inquiry was received."
+        }
+      },
+      "required": ["name", "email", "templateInterest", "message", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/weddings/{weddingSlug}/rsvps/{rsvpId}": {
+      "schema": { "$ref": "#/entities/RsvpSubmission" },
+      "description": "Write-only public RSVP submissions strictly scoped and validated per wedding slug."
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/ContactInquiry" },
+      "description": "Write-only public contact inquiries submitted from the Weddingly service contact page."
+    }
+  }
+}
