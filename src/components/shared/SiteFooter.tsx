@@ -6,8 +6,16 @@ export function SiteFooter() {
       <div className="max-w-6xl mx-auto px-5 sm:px-8 py-14">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
           <div>
-            <Link to="/" className="font-serif text-2xl font-semibold text-[#231F1A]">
-              Weddingly
+            <Link
+              to="/"
+              className="inline-flex items-center gap-2.5 font-serif text-2xl font-semibold text-[#231F1A]"
+            >
+              <img
+                src="/weddingly-logo.png"
+                alt=""
+                className="w-8 h-8 rounded-sm object-cover shrink-0"
+              />
+              <span>Weddingly</span>
             </Link>
             <p className="mt-3 text-sm leading-relaxed text-[#62594E] max-w-xs">
               Reusable digital wedding invitations crafted for Bengali and English celebrations,

@@ -18,9 +18,14 @@ export function SiteHeader() {
       <div className="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-8">
         <Link
           to="/"
-          className="font-serif text-2xl font-semibold tracking-tight text-[#231F1A] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A783F] rounded-sm"
+          className="inline-flex items-center gap-2.5 font-serif text-2xl font-semibold tracking-tight text-[#231F1A] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A783F] rounded-sm"
         >
-          Weddingly
+          <img
+            src="/weddingly-logo.png"
+            alt=""
+            className="w-8 h-8 rounded-sm object-cover shrink-0"
+          />
+          <span>Weddingly</span>
         </Link>
 
         <nav className="hidden md:flex items-center gap-7 text-sm text-[#574F45]" aria-label="Primary">
