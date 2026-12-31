@@ -5,6 +5,8 @@ interface Props {
   wedding: WeddingConfig;
   lang: SupportedLanguage;
   onToggleLang: () => void;
+  rsvpMode?: 'with' | 'without';
+  onSetRsvpMode?: (mode: 'with' | 'without') => void;
 }
 
 export function ClassicTemplate(props: Props) {
@@ -21,14 +23,14 @@ export function TraditionalTemplate(props: Props) {
   );
 }
 
-export function InvitationRenderer({ wedding, lang, onToggleLang }: Props) {
-  switch (wedding.template) {
+export function InvitationRenderer(props: Props) {
+  switch (props.wedding.template) {
     case 'modern':
-      return <ModernTemplate wedding={wedding} lang={lang} onToggleLang={onToggleLang} />;
+      return <ModernTemplate {...props} />;
     case 'traditional':
-      return <TraditionalTemplate wedding={wedding} lang={lang} onToggleLang={onToggleLang} />;
+      return <TraditionalTemplate {...props} />;
     case 'classic':
     default:
-      return <ClassicTemplate wedding={wedding} lang={lang} onToggleLang={onToggleLang} />;
+      return <ClassicTemplate {...props} />;
   }
 }

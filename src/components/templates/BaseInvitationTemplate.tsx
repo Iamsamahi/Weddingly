@@ -16,9 +16,17 @@ interface TemplateProps {
   wedding: WeddingConfig;
   lang: SupportedLanguage;
   onToggleLang: () => void;
+  rsvpMode?: 'with' | 'without';
+  onSetRsvpMode?: (mode: 'with' | 'without') => void;
 }
 
-export function BaseInvitationTemplate({ wedding, lang, onToggleLang }: TemplateProps) {
+export function BaseInvitationTemplate({
+  wedding,
+  lang,
+  onToggleLang,
+  rsvpMode = 'with',
+  onSetRsvpMode,
+}: TemplateProps) {
   const palette = getTemplatePalette(wedding.template, wedding.theme);
   const [coverOpen, setCoverOpen] = useState(!wedding.features.showCover);
   const [exitingCover, setExitingCover] = useState(false);
@@ -50,6 +58,8 @@ export function BaseInvitationTemplate({ wedding, lang, onToggleLang }: Template
           onToggleLang={onToggleLang}
           onOpen={handleOpenInvitation}
           isExiting={exitingCover}
+          rsvpMode={rsvpMode}
+          onSetRsvpMode={onSetRsvpMode}
         />
       </div>
     );
@@ -66,6 +76,8 @@ export function BaseInvitationTemplate({ wedding, lang, onToggleLang }: Template
         palette={palette}
         onToggleLang={onToggleLang}
         onBackToCover={wedding.features.showCover ? handleBackToCover : undefined}
+        rsvpMode={rsvpMode}
+        onSetRsvpMode={onSetRsvpMode}
       />
 
       <main>

@@ -14,8 +14,10 @@ export function ShareSection({ wedding, lang, palette }: ShareSectionProps) {
   const ui = INVITATION_UI_COPY[lang];
   const [copied, setCopied] = useState(false);
 
+  const rsvpDisabled = !wedding.features.showRsvp || !wedding.rsvp.enabled;
+  const sharePath = `/w/${wedding.slug}${rsvpDisabled ? '?rsvp=off' : ''}`;
   const shareUrl =
-    typeof window !== 'undefined' ? `${window.location.origin}/w/${wedding.slug}` : `/w/${wedding.slug}`;
+    typeof window !== 'undefined' ? `${window.location.origin}${sharePath}` : sharePath;
 
   const first = wedding.couple.partnerOne.shortName[lang];
   const second = wedding.couple.partnerTwo.shortName[lang];

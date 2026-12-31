@@ -13,6 +13,8 @@ interface CoverSectionProps {
   onToggleLang: () => void;
   onOpen: () => void;
   isExiting?: boolean;
+  rsvpMode?: 'with' | 'without';
+  onSetRsvpMode?: (mode: 'with' | 'without') => void;
 }
 
 export function CoverSection({
@@ -22,6 +24,8 @@ export function CoverSection({
   onToggleLang,
   onOpen,
   isExiting = false,
+  rsvpMode = 'with',
+  onSetRsvpMode,
 }: CoverSectionProps) {
   const ui = INVITATION_UI_COPY[lang];
   const first =
@@ -51,7 +55,7 @@ export function CoverSection({
         <div className={`absolute inset-0 ${palette.coverOverlayClass}`} />
       </div>
 
-      <div className="relative z-10 flex items-center justify-between gap-4 px-5 sm:px-10 pt-5 sm:pt-6">
+      <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 px-4 sm:px-10 pt-5 sm:pt-6">
         <Link
           to="/"
           className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-white bg-black/30 hover:bg-black/45 border border-white/25 backdrop-blur-sm transition-colors whitespace-nowrap shrink-0 min-h-[38px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
@@ -59,16 +63,48 @@ export function CoverSection({
           <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
           <span>{ui.backToHome}</span>
         </Link>
-        {wedding.features.enableLanguageSwitch && (
-          <button
-            type="button"
-            onClick={onToggleLang}
-            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-white bg-black/30 hover:bg-black/45 border border-white/25 backdrop-blur-sm transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-          >
-            <Globe className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>{ui.langToggleLabel}</span>
-          </button>
-        )}
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          {onSetRsvpMode && (
+            <div
+              role="group"
+              aria-label="Demo RSVP mode"
+              className="inline-flex items-center p-0.5 bg-black/30 border border-white/25 backdrop-blur-sm text-xs"
+            >
+              <button
+                type="button"
+                aria-pressed={rsvpMode === 'with'}
+                onClick={() => onSetRsvpMode('with')}
+                className={`px-2.5 sm:px-3 py-1.5 font-medium transition-colors whitespace-nowrap shrink-0 min-h-[32px] ${
+                  rsvpMode === 'with' ? 'bg-[#FAF8F4] text-[#201C18]' : 'text-white/85 hover:text-white'
+                }`}
+              >
+                RSVP
+              </button>
+              <button
+                type="button"
+                aria-pressed={rsvpMode === 'without'}
+                onClick={() => onSetRsvpMode('without')}
+                className={`px-2.5 sm:px-3 py-1.5 font-medium transition-colors whitespace-nowrap shrink-0 min-h-[32px] ${
+                  rsvpMode === 'without'
+                    ? 'bg-[#FAF8F4] text-[#201C18]'
+                    : 'text-white/85 hover:text-white'
+                }`}
+              >
+                Without RSVP
+              </button>
+            </div>
+          )}
+          {wedding.features.enableLanguageSwitch && (
+            <button
+              type="button"
+              onClick={onToggleLang}
+              className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 text-xs font-medium text-white bg-black/30 hover:bg-black/45 border border-white/25 backdrop-blur-sm transition-colors whitespace-nowrap shrink-0 min-h-[38px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            >
+              <Globe className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>{ui.langToggleLabel}</span>
+            </button>
+          )}
+        </div>
       </div>
 
       <div className="relative z-10 flex-1 flex items-center justify-center px-5 sm:px-8 py-12">

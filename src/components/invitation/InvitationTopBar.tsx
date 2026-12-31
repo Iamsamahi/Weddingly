@@ -10,6 +10,8 @@ interface InvitationTopBarProps {
   palette: TemplatePalette;
   onToggleLang: () => void;
   onBackToCover?: () => void;
+  rsvpMode?: 'with' | 'without';
+  onSetRsvpMode?: (mode: 'with' | 'without') => void;
 }
 
 export function InvitationTopBar({
@@ -18,6 +20,8 @@ export function InvitationTopBar({
   palette,
   onToggleLang,
   onBackToCover,
+  rsvpMode = 'with',
+  onSetRsvpMode,
 }: InvitationTopBarProps) {
   const ui = INVITATION_UI_COPY[lang];
   const first = wedding.couple.partnerOne.shortName[lang];
@@ -41,11 +45,15 @@ export function InvitationTopBar({
             <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
             <span>{ui.backToHome}</span>
           </Link>
-          <span className="h-4 w-px shrink-0" style={{ backgroundColor: palette.border }} aria-hidden="true" />
+          <span
+            className={`${onSetRsvpMode ? 'hidden sm:block' : 'block'} h-4 w-px shrink-0`}
+            style={{ backgroundColor: palette.border }}
+            aria-hidden="true"
+          />
           <button
             type="button"
             onClick={onBackToCover}
-            className="font-serif text-lg sm:text-xl font-medium whitespace-nowrap truncate focus-visible:outline-none focus-visible:ring-2 rounded-sm"
+            className={`${onSetRsvpMode ? 'hidden sm:inline-block' : 'inline-block'} font-serif text-lg sm:text-xl font-medium whitespace-nowrap truncate focus-visible:outline-none focus-visible:ring-2 rounded-sm`}
             style={{ color: palette.ink }}
           >
             {first} &amp; {second}
@@ -70,7 +78,40 @@ export function InvitationTopBar({
           )}
         </nav>
 
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          {onSetRsvpMode && (
+            <div
+              role="group"
+              aria-label="Demo RSVP mode"
+              className="inline-flex items-center border p-0.5 text-xs"
+              style={{ borderColor: palette.border, backgroundColor: palette.surfaceBg }}
+            >
+              <button
+                type="button"
+                aria-pressed={rsvpMode === 'with'}
+                onClick={() => onSetRsvpMode('with')}
+                className="px-2.5 py-1 font-medium transition-colors whitespace-nowrap shrink-0 min-h-[30px]"
+                style={{
+                  backgroundColor: rsvpMode === 'with' ? palette.ctaBg : 'transparent',
+                  color: rsvpMode === 'with' ? palette.ctaText : palette.mutedInk,
+                }}
+              >
+                RSVP
+              </button>
+              <button
+                type="button"
+                aria-pressed={rsvpMode === 'without'}
+                onClick={() => onSetRsvpMode('without')}
+                className="px-2.5 py-1 font-medium transition-colors whitespace-nowrap shrink-0 min-h-[30px]"
+                style={{
+                  backgroundColor: rsvpMode === 'without' ? palette.ctaBg : 'transparent',
+                  color: rsvpMode === 'without' ? palette.ctaText : palette.mutedInk,
+                }}
+              >
+                Without RSVP
+              </button>
+            </div>
+          )}
           {wedding.features.enableLanguageSwitch && (
             <button
               type="button"

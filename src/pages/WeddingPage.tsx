@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useEffect, useMemo, useState } from 'react';
+import { useParams, useSearchParams } from 'react-router-dom';
 import { DEFAULT_DEMO_SLUG, getWeddingBySlug } from '../data/weddings';
 import { applyDocumentSeo } from '../lib/seo';
 import type { SupportedLanguage } from '../types/wedding';
@@ -12,13 +12,42 @@ interface WeddingPageProps {
 
 export function WeddingPage({ forcedSlug }: WeddingPageProps) {
   const params = useParams<{ slug: string }>();
+  const [searchParams, setSearchParams] = useSearchParams();
   const activeSlug = forcedSlug ?? params.slug ?? DEFAULT_DEMO_SLUG;
-  const wedding = getWeddingBySlug(activeSlug);
+  const baseWedding = getWeddingBySlug(activeSlug);
+  const hideRsvp = searchParams.get('rsvp') === 'off';
+  const isDemoView = Boolean(forcedSlug);
 
-  const [lang, setLang] = useState<SupportedLanguage>(wedding?.defaultLanguage ?? 'en');
+  function handleSetRsvpMode(mode: 'with' | 'without') {
+    const next = new URLSearchParams(searchParams);
+    if (mode === 'without') {
+      next.set('rsvp', 'off');
+    } else {
+      next.delete('rsvp');
+    }
+    setSearchParams(next, { replace: true });
+  }
+
+  const wedding = useMemo(() => {
+    if (!baseWedding) return null;
+    if (!hideRsvp) return baseWedding;
+    return {
+      ...baseWedding,
+      features: {
+        ...baseWedding.features,
+        showRsvp: false,
+      },
+      rsvp: {
+        ...baseWedding.rsvp,
+        enabled: false,
+      },
+    };
+  }, [baseWedding, hideRsvp]);
+
+  const [lang, setLang] = useState<SupportedLanguage>(baseWedding?.defaultLanguage ?? 'en');
 
   useEffect(() => {
-    if (!wedding) {
+    if (!baseWedding) {
       applyDocumentSeo({
         title: 'Invitation Not Found | Weddingly',
         description: 'The requested wedding invitation link could not be found.',
@@ -26,13 +55,13 @@ export function WeddingPage({ forcedSlug }: WeddingPageProps) {
       return;
     }
 
-    setLang(wedding.defaultLanguage);
+    setLang(baseWedding.defaultLanguage);
     applyDocumentSeo({
-      title: wedding.seo.title,
-      description: wedding.seo.description,
-      ogImage: wedding.seo.ogImage ?? wedding.coverImage,
+      title: baseWedding.seo.title,
+      description: baseWedding.seo.description,
+      ogImage: baseWedding.seo.ogImage ?? baseWedding.coverImage,
     });
-  }, [wedding]);
+  }, [baseWedding]);
 
   if (!wedding) {
     return (
@@ -48,6 +77,8 @@ export function WeddingPage({ forcedSlug }: WeddingPageProps) {
       wedding={wedding}
       lang={lang}
       onToggleLang={() => setLang((prev) => (prev === 'en' ? 'bn' : 'en'))}
+      rsvpMode={hideRsvp ? 'without' : 'with'}
+      onSetRsvpMode={isDemoView ? handleSetRsvpMode : undefined}
     />
   );
 }

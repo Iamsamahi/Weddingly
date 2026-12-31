@@ -97,9 +97,10 @@ export function LandingPage() {
                 One reusable platform for timeless wedding invitations.
               </h1>
               <p className="mt-5 text-base sm:text-lg leading-relaxed text-[#5C5347] max-w-xl">
-                Launch bespoke, bilingual Bengali and English wedding websites for every couple from
-                a single clean codebase — complete with unique URLs, live countdowns, event maps,
-                galleries, and private RSVPs.
+                Weddingly is a customizable digital wedding invitation platform that helps couples
+                create and share personalized wedding websites. It features reusable Classic,
+                Modern, and Traditional templates, custom wedding URLs, Bengali and English
+                bilingual content, and independent RSVP management for each wedding.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-5">
@@ -141,8 +142,12 @@ export function LandingPage() {
                 Live Examples
               </p>
               <h2 className="font-serif mt-3 text-3xl sm:text-4xl font-medium text-[#231F1A]">
-                Three distinct templates, one shared schema.
+                Three distinct templates, two versions each.
               </h2>
+              <p className="mt-3 text-sm text-[#62594E] leading-relaxed">
+                Preview every design with or without RSVP — venue maps and directions are included
+                in both.
+              </p>
             </div>
 
             <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-7">
@@ -180,15 +185,26 @@ export function LandingPage() {
                       </div>
                     </div>
 
-                    <div className="px-6 pb-6 pt-3 border-t border-[#EFEAE0] flex items-center justify-between text-xs">
-                      <span className="text-[#73685B]">{wedding.locationLabel.en}</span>
-                      <Link
-                        to={`/w/${wedding.slug}`}
-                        className="font-medium text-[#231F1A] hover:text-[#9A783F] inline-flex items-center gap-1.5 transition-colors"
-                      >
-                        <span>Open</span>
-                        <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                      </Link>
+                    <div className="px-6 pb-6 pt-4 border-t border-[#EFEAE0] space-y-3">
+                      <div className="flex items-center justify-between text-xs text-[#73685B]">
+                        <span>{wedding.locationLabel.en}</span>
+                        <span>Venue map included</span>
+                      </div>
+                      <div className="grid grid-cols-2 gap-2.5">
+                        <Link
+                          to={`/w/${wedding.slug}`}
+                          className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 text-xs font-medium bg-[#231F1A] text-[#FAF8F4] hover:bg-[#3A332A] transition-colors whitespace-nowrap min-h-[40px]"
+                        >
+                          <span>With RSVP</span>
+                          <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        </Link>
+                        <Link
+                          to={`/w/${wedding.slug}?rsvp=off`}
+                          className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 text-xs font-medium border border-[#D8CEBC] text-[#231F1A] hover:border-[#9A783F] transition-colors whitespace-nowrap min-h-[40px]"
+                        >
+                          <span>Without RSVP</span>
+                        </Link>
+                      </div>
                     </div>
                   </article>
                 );
