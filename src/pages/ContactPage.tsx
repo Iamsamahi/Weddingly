@@ -75,7 +75,12 @@ export function ContactPage() {
                 <Mail className="w-4 h-4 mt-0.5 text-[#9A783F] shrink-0" aria-hidden="true" />
                 <div>
                   <p className="font-medium text-[#231F1A]">Email</p>
-                  <p className="text-[#62594E]">hello@weddingly.app</p>
+                  <a
+                    href="mailto:samahicse@gmail.com"
+                    className="text-[#62594E] hover:text-[#231F1A] transition-colors"
+                  >
+                    samahicse@gmail.com
+                  </a>
                 </div>
               </div>
               <div className="flex items-start gap-3">

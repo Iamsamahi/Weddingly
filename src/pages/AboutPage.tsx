@@ -37,16 +37,28 @@ export function AboutPage() {
         <section className="border-b border-[#E5DFD3] py-16 sm:py-24">
           <div className="max-w-5xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
             <div className="lg:col-span-7 flex flex-col justify-center">
-              <p className="text-xs tracking-[0.2em] uppercase text-[#9A783F]">About Weddingly</p>
+              <p className="text-xs tracking-[0.2em] uppercase text-[#9A783F]">Our Story</p>
               <h1 className="font-serif mt-4 text-4xl sm:text-5xl font-medium leading-[1.1] text-[#231F1A]">
-                Digital wedding invitations shaped like fine stationery.
+                It started with one invitation. It grew into something worth sharing.
               </h1>
-              <p className="mt-6 text-base leading-relaxed text-[#5C5347] max-w-xl">
-                Weddingly began as a single handcrafted invitation for Mahi &amp; Suchi. Rather than
-                rebuilding the same layout from scratch for every couple, the platform turns those
-                thoughtful details into a reusable system that preserves warmth, clarity, and
-                cultural character.
-              </p>
+              <div className="mt-6 space-y-4 text-base leading-relaxed text-[#5C5347] max-w-xl">
+                <p>
+                  Weddingly began with a personally crafted digital wedding invitation for Mahi
+                  &amp; Suchi. What started as a way to make one celebration more memorable soon
+                  inspired a bigger idea: making beautifully personalized wedding invitations
+                  accessible to every couple.
+                </p>
+                <p>
+                  Today, Weddingly brings thoughtful design and modern technology together through a
+                  flexible platform where every couple can have an invitation of their own. From
+                  culturally inspired details to personalized stories and seamless guest
+                  experiences, every element is designed to make each celebration feel special.
+                </p>
+                <p className="font-bold text-[#231F1A]">
+                  Because no two love stories are alike, and their invitations shouldn&apos;t be
+                  either.
+                </p>
+              </div>
               <div className="mt-8">
                 <Link
                   to="/demo"

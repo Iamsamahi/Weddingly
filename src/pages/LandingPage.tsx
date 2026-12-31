@@ -10,21 +10,21 @@ import { SafeImage } from '../components/shared/SafeImage';
 const WORKFLOW_STEPS = [
   {
     num: '01',
-    title: 'Add a wedding configuration',
+    title: 'Share your wedding details',
     description:
-      'Create one TypeScript config file per couple with names, dates, venues, photographs, bilingual copy, and section toggles.',
+      'Tell us about your special day — your names, photographs, wedding dates, venues, and the little details that make your celebration yours.',
   },
   {
     num: '02',
-    title: 'Select a timeless template',
+    title: 'Personalize your invitation',
     description:
-      'Switch between Classic, Modern, or Traditional Bengali aesthetics through configuration without duplicating components.',
+      'Choose a beautiful design and let us tailor it to your story, with personalized messages, event details, photographs, and Bengali or English language options.',
   },
   {
     num: '03',
-    title: 'Share a dedicated link',
+    title: 'Share the joy with everyone',
     description:
-      'Each couple receives an independent URL such as /w/mahi-suchi with isolated RSVP storage and custom sharing metadata.',
+      'Receive your own personalized wedding invitation link and share it with friends and family. Let your guests explore the celebration, find the venue, and RSVP with ease.',
   },
 ] as const;
 
@@ -32,22 +32,22 @@ const CAPABILITIES = [
   {
     title: 'English & Bengali Typography',
     detail:
-      'Paired Cormorant Garamond, DM Sans, Noto Serif Bengali, and Hind Siliguri with localized dates and Bengali numerals.',
+      'Beautifully paired typography with Cormorant Garamond, DM Sans, Noto Serif Bengali, and Hind Siliguri. Enjoy localized dates, elegant Bengali text, and Bengali numerals.',
   },
   {
-    title: 'Toggleable Sections',
+    title: 'Personalized Sections',
     detail:
-      'Enable or disable the cover curtain, couple story, countdown, itinerary, gallery lightbox, RSVP form, or share panel per couple.',
+      'Choose what makes your invitation special. Enable or disable the cover curtain, couple story, countdown, itinerary, photo gallery, RSVP form, and sharing panel.',
   },
   {
-    title: 'Isolated Per-Wedding RSVPs',
+    title: 'Private RSVP Management',
     detail:
-      'Every RSVP is stored under its own wedding slug with strict validation and no public read access to guest information.',
+      'Every wedding has its own RSVP records, organized by its unique link. Built-in validation and restricted guest-data access help keep responses private.',
   },
   {
-    title: 'Mobile-First Speed',
+    title: 'Designed for Every Screen',
     detail:
-      'Lightweight responsive layouts built to open gracefully from WhatsApp, Messenger, or email on any phone screen.',
+      'A lightweight, responsive experience that looks beautiful on phones, tablets, and desktops. Guests can open invitations easily from WhatsApp, Messenger, or email.',
   },
 ] as const;
 
@@ -229,11 +229,12 @@ export function LandingPage() {
                 Included Features
               </p>
               <h2 className="font-serif mt-3 text-3xl sm:text-4xl font-medium text-[#231F1A]">
-                Thoughtful details every family expects.
+                Every little detail, thoughtfully taken care of.
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-[#62594E]">
-                Changing one couple&apos;s configuration never affects another wedding&apos;s theme,
-                schedule, copy, or RSVP records.
+                Every wedding is unique. Customize the experience, keep your guests informed, and
+                manage every detail in one beautiful digital invitation. Each wedding stays
+                completely independent from the next.
               </p>
             </div>
 
